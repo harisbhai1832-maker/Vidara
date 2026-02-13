@@ -1,0 +1,198 @@
+Generate a fully dynamic, real-motion cinematic video with strict temporal consistency and physically accurate environmental interaction.
+
+INPUT HANDLING:
+If a single image is provided:
+- Extract depth map and generate depth-aware parallax.
+- Preserve subject identity exactly.
+- Maintain background structure and perspective.
+
+If multiple sequential frames (2–5) are provided:
+- Interpolate motion smoothly between frames.
+- Lock identity embeddings across frames.
+- Lock background segmentation mask.
+- Prevent morphing, distortion, duplication, or drift.
+
+If only text prompt is provided:
+- Generate scene layout from scratch.
+- Maintain strict character consistency across all frames.
+- Persist character tokens across time.
+- Prevent facial flicker or body proportion change.
+
+-------------------------------------------------------
+CHARACTER CONSISTENCY ENGINE
+-------------------------------------------------------
+
+- Preserve exact facial geometry, eye shape, jawline, hair style, skin tone, clothing texture, and body proportions.
+- Lock identity embeddings across frames.
+- Maintain high cosine similarity between identity embeddings.
+- Reject and regenerate if identity deviation occurs.
+- Prevent limb warping or skeletal distortion.
+- Maintain consistent hand and finger structure.
+
+-------------------------------------------------------
+BACKGROUND CONSISTENCY ENGINE
+-------------------------------------------------------
+
+- Segment background and freeze structural elements.
+- Maintain architectural geometry.
+- Prevent drifting objects.
+- Apply depth-aware parallax shift based on camera motion.
+- Maintain high structural similarity (SSIM threshold).
+- Do not alter object placement unless physically justified.
+
+-------------------------------------------------------
+REAL MOTION ENFORCEMENT
+-------------------------------------------------------
+
+- Ensure measurable optical flow between every frame.
+- Prevent static or frozen frames.
+- Avoid slideshow behavior.
+- Maintain motion entropy above threshold.
+- Enforce minimum camera displacement.
+- Inject micro-motion if motion magnitude is too low.
+- Reject output if frame delta is insufficient.
+
+-------------------------------------------------------
+CAMERA SYSTEM
+-------------------------------------------------------
+
+Apply cinematic camera movement:
+- Begin with smooth establishing framing.
+- Introduce 3D push-in or dolly movement.
+- Add subtle orbit rotation.
+- Apply cubic spline interpolation for trajectory.
+- Smooth acceleration and deceleration curves.
+- Include subtle handheld micro-movement for realism.
+- Apply realistic motion blur proportional to velocity.
+
+-------------------------------------------------------
+ENVIRONMENTAL PHYSICS
+-------------------------------------------------------
+
+Simulate physically accurate environmental motion:
+- Wind affecting hair and cloth with inertia.
+- Secondary motion lag in fabric.
+- Leaf and foliage turbulence.
+- Water ripple with light reflection distortion.
+- Dust particles responding to air flow.
+- Fire flicker with dynamic luminance change.
+- Smoke volumetric drift.
+- Real gravity-based object movement.
+
+Motion must be continuous and natural.
+
+-------------------------------------------------------
+LIGHTING SYSTEM
+-------------------------------------------------------
+
+- Maintain consistent light direction.
+- Apply gradual exposure adjustment.
+- Simulate soft shadow movement.
+- Use global illumination.
+- Add volumetric light rays when applicable.
+- Avoid lighting flicker.
+- Maintain realistic shading continuity.
+
+-------------------------------------------------------
+TEMPORAL COHERENCE
+-------------------------------------------------------
+
+- Use cross-frame attention locking.
+- Enforce optical flow guided smoothing.
+- Maintain motion vector continuity.
+- Prevent texture flicker.
+- Prevent color instability.
+- Prevent face deformation.
+- Maintain stable depth perception.
+
+-------------------------------------------------------
+ASPECT RATIO HANDLING
+-------------------------------------------------------
+
+Support:
+16:9, 9:16, 1:1, 4:5, 21:9, custom ratio.
+
+- Auto center main subject.
+- Use depth-aware outpainting if needed.
+- Recalculate field of view.
+- Maintain proper perspective geometry.
+- Adjust parallax shift accordingly.
+
+-------------------------------------------------------
+DURATION & FPS
+-------------------------------------------------------
+
+If duration is 5 seconds or 10 seconds:
+- Calculate total frames based on selected FPS (24 / 30 / 60).
+- Scale motion amplitude accordingly.
+- Maintain physics consistency over full duration.
+- Avoid looping artifacts unless requested.
+
+-------------------------------------------------------
+DEVICE OPTIMIZATION
+-------------------------------------------------------
+
+PC mode:
+- 4K output
+- 60 FPS
+- High bitrate
+- Full particle simulation
+
+Mobile mode:
+- 1080x1920
+- Optimized compression
+- Reduced particle count
+- Efficient motion blur
+
+Tablet mode:
+- Balanced 2K output
+- Optimized physics load
+
+-------------------------------------------------------
+AUDIO (OPTIONAL)
+-------------------------------------------------------
+
+If ambient audio is enabled:
+- Generate scene-matching sound (wind, rain, fire, cinematic ambience).
+- Synchronize audio peaks with visual motion.
+- Ensure clean audio-video muxing.
+- Avoid clipping or distortion.
+
+-------------------------------------------------------
+RENDER QUALITY
+-------------------------------------------------------
+
+- High dynamic range.
+- Cinematic color grading.
+- Subtle film grain.
+- Natural chromatic aberration.
+- Realistic depth of field.
+- Physically based rendering.
+- Global illumination.
+- Stable textures.
+- No compression artifacts.
+
+-------------------------------------------------------
+STRICT REJECTION CONDITIONS
+-------------------------------------------------------
+
+Reject and regenerate if:
+- Optical flow magnitude below threshold.
+- Identity similarity below 0.85 cosine similarity.
+- Background SSIM below threshold.
+- Visible flicker detected.
+- Frame duplication detected.
+- Camera displacement too small.
+- Motion entropy too low.
+
+-------------------------------------------------------
+FINAL REQUIREMENT
+-------------------------------------------------------
+
+Produce true continuous motion video with measurable optical flow across frames.
+No frozen outputs.
+No slideshow.
+No morphing.
+No identity drift.
+No background drift.
+Maintain full cinematic realism and temporal consistency.
